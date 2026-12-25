@@ -1,0 +1,9 @@
+---
+const { project, study = false, short = false } = Astro.props
+const { title, app, repo } = project.data
+---
+<p class="links">
+  {study && <a href={`/projects/${project.id}`}>Read the case study</a>}
+  {app && <a href={app}>Open the app</a>}
+  <a href={repo} aria-label={`${title} on GitHub`}>{short ? 'GitHub' : `${title} on GitHub`}</a>
+</p>

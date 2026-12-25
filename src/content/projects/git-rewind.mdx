@@ -1,0 +1,47 @@
+---
+order: 2
+title: git rewind
+lead: "Undo for Git, with a way back."
+blurb: "Pick a step from your history in plain English and return to it. Your files are saved first, so you can always redo. It works in the terminal, in a window, and on GitHub itself."
+cover: ../../assets/git-rewind.webp
+alt: "The git rewind window, with a branch history on the left and a preview of the undo on the right"
+base: '#150d2e'
+glow: '#9b7bff'
+repo: https://github.com/rohan1-alt/git-rewind
+facts:
+  Made with: Python, JavaScript
+  Released: November 2026
+---
+
+import History from '../../components/History.astro'
+import Install from '../../components/Install.astro'
+
+## The problem
+
+Git almost never loses your work, but it hides it well. The record of where your branch has been reads like this:
+
+`HEAD@{3}: merge feature: Merge made by the 'ort' strategy`
+
+When something has just gone wrong, that is the last thing you want to decode.
+
+## What I built
+
+git rewind turns that record into a timeline you can read, like “You merged ‘feature’ into this branch”. Pick a step with the arrow keys, see what will change, and press Enter. If you prefer clicking, there is a window, and a browser extension that does the same on GitHub.
+
+## Try rewinding it
+
+<History />
+
+## Keeping your work safe
+
+An undo tool that loses work is worse than no undo tool. So before every undo, git rewind saves a restore point with your branch and your files, including new files Git isn’t tracking yet. It stops if an undo would overwrite edits you haven’t committed, and it refuses to run in the middle of a merge or rebase. `git rewind redo` takes you back.
+
+## Keeping it small
+
+The terminal tool uses only Python’s standard library, so there is nothing to install but the tool itself. It has 28 Python tests.
+
+<Install />
+
+## What’s missing
+
+If you stage one version of a file and then edit it again, only the newer version is saved. It can also only bring back what Git still remembers, and Git clears out old history over time.

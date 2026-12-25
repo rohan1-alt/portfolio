@@ -1,0 +1,29 @@
+<div class="demo">
+  <form id="history">
+    <fieldset>
+      <legend>These are its own versions. Pick one to go back to.</legend>
+      <label><input type="radio" name="v" value="0" checked><b>0.5.1</b><span>Redesigned browser extension</span></label>
+      <label><input type="radio" name="v" value="1"><b>0.5.0</b><span>Rewind a branch on GitHub from the browser</span></label>
+      <label><input type="radio" name="v" value="2"><b>0.4.1</b><span>A timeline that shows what gets undone</span></label>
+      <label><input type="radio" name="v" value="3"><b>0.4.0</b><span>A window you can click</span></label>
+      <label><input type="radio" name="v" value="4"><b>0.3.0</b><span>Pick a step with the arrow keys</span></label>
+      <label><input type="radio" name="v" value="5"><b>0.2.0</b><span>Plain English, restore points and redo</span></label>
+      <label><input type="radio" name="v" value="6"><b>0.1.0</b><span>First prototype</span></label>
+    </fieldset>
+    <p class="undo"><output id="undone">You’re on the latest version.</output><button type="button" id="redo" disabled>Redo</button></p>
+  </form>
+</div>
+
+<script>
+  const $ = s => document.querySelector(s)
+  const past = $('#history')
+  const rewind = () => {
+    const n = +past.v.value
+    past.querySelectorAll('label').forEach((l, i) => l.classList.toggle('gone', i < n))
+    $('#undone').textContent = n ? `Restore point saved. ${n} ${n > 1 ? 'versions' : 'version'} undone.` : 'You’re on the latest version.'
+    $('#redo').disabled = !n
+  }
+  past.addEventListener('change', rewind)
+  $('#redo').addEventListener('click', () => { past.v.value = '0'; rewind(); past.v[0].focus() })
+  rewind()
+</script>

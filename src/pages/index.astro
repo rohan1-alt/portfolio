@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../layouts/Base.astro'
+import Show from '../components/Show.astro'
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+---
+<Base hero title="Rohan Anand, full-stack and IoT developer" description="Rohan Anand is a third-year computer science student in Bengaluru who builds secure backends and the embedded systems that talk to them.">
+  <section class="block">
+    <p class="say" data-read>I’m in my third year of computer science at Amrita Vishwa Vidyapeetham in Bengaluru. Between classes I build things that do something real: an app that matches donor organs, an undo button for Git, a door that knows your card.</p>
+    <p class="links"><a href="/about">More about me</a></p>
+  </section>
+  <Show projects={projects} />
+  <p class="links after"><a href="/projects">See the full list</a></p>
+</Base>

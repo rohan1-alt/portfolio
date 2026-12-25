@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro'
+import Degree from '../components/Degree.astro'
+import Field from '../components/Field.astro'
+
+const year = [
+  ['February', 'Finished Generative AI in Action with IBM SkillsBuild'],
+  ['July', 'Put <a href="/projects/heritage">Heritage Explorer</a>, <a href="/projects/foodlinkai">FoodLinkAI</a> and the <a href="/projects/smart-home">door lock</a> on GitHub'],
+  ['August', 'Released <a href="/projects/organis">Organis</a> and got FoodLinkAI working online'],
+  ['September', 'Earned IBM’s ML Professional Certificate'],
+  ['October', 'Finished Google Advanced Data Analytics'],
+  ['November', 'Released <a href="/projects/git-rewind">git rewind</a>'],
+  ['December', 'git rewind reached version 0.5.1']
+]
+const kit = [
+  ['Languages', 'JavaScript, Python, C++, SQL, PHP'],
+  ['Backend', 'Node.js, Express, REST APIs, JWT, MySQL, TiDB'],
+  ['Hardware', 'Arduino, ESP8266, RFID, motion sensors, servos'],
+  ['Tools', 'Git, Docker, Playwright, GitHub Actions, Render']
+]
+---
+<Base title="About Rohan Anand" description="Rohan Anand is a third-year computer science student at Amrita Vishwa Vidyapeetham in Bengaluru.">
+  <Field class="top-glow" shape="sides" fade start={1} colors={[['#2a0f08', '#ff8a5c'], ['#061a30', '#45a2ff'], ['#211603', '#ffbe2e'], ['#26070f', '#ff5f7d']]} />
+  <h1 class="hello" aria-label="Hello"><span lang="ta">வணக்கம்</span><span lang="en">Hello</span><span lang="kn">ನಮಸ್ಕಾರ</span><span lang="hi">नमस्ते</span></h1>
+  <section class="block first">
+    <p class="say" data-read>I’m Rohan, a third-year computer science student in Bengaluru. I like building things that do something real, and I care about the parts nobody sees, like validation, rate limits and tests.</p>
+    <p>Outside my own projects, I took part in the Adobe University Hackathon 2026 with Team Avagadro, and helped run the registration desk at an English conference at my university.</p>
+  </section>
+  <section class="block">
+    <h2>My 2026</h2>
+    <dl class="log">{year.map(([month, what]) => <div><dt>{month}</dt><dd set:html={what} /></div>)}</dl>
+  </section>
+  <section class="block">
+    <h2>What I use</h2>
+    <dl class="kit">{kit.map(([name, items]) => <div><dt>{name}</dt><dd>{items}</dd></div>)}</dl>
+  </section>
+  <section class="block">
+    <h2>Studying</h2>
+    <p class="lead">B.Tech in Computer Science and Engineering</p>
+    <p>Amrita Vishwa Vidyapeetham, Bengaluru. My CGPA is 8.03 out of 10, and I graduate in 2028. Before that, PCMB at Christ Junior College.</p>
+    <Degree />
+    <p class="links"><a href="/resume">Read my resume</a></p>
+  </section>
+</Base>

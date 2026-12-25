@@ -1,0 +1,35 @@
+---
+order: 4
+title: FoodLinkAI
+lead: "Gets surplus food to people before it expires."
+blurb: "Restaurants post what’s left, NGOs claim it and volunteers collect it. Built by a team of three. I started the project and fixed the login, database and access problems that came up in deployment."
+cover: ../../assets/foodlinkai.webp
+alt: "FoodLinkAI home page with the headline Save Food. Feed Communities."
+base: '#03211a'
+glow: '#1fd19a'
+repo: https://github.com/rohan1-alt/FoodLinkAI
+app: https://food-link-ai-ten.vercel.app
+facts:
+  Made with: React, FastAPI, PostgreSQL
+  Team: Three people
+---
+
+## The problem
+
+Say a restaurant has 30 meals left. They were cooked at 1 pm and are best before 7. Somewhere nearby there are people who need them, but nobody finds out in time. The food isn’t missing, the connection is.
+
+## What we built
+
+1. **Post.** The restaurant lists what’s left. A small model scores how urgent it is, from the hours left, the amount and whether it spoils.
+1. **Claim.** Nearby NGOs see the most urgent food first. The closer the deadline, the more distance counts.
+1. **Collect.** A volunteer picks it up and scans a QR code, so everyone knows it arrived.
+
+## My part
+
+We were three people. I started the project, and later got the deployed version working. Most of what I learned came from things that worked on a laptop and failed online.
+
+## What broke
+
+- **Logins crashed.** The password library we used was no longer maintained and failed with newer versions of bcrypt. I switched to using bcrypt directly.
+- **The database refused to connect.** Our host adds settings to the database address that our driver doesn’t understand. I strip them out before connecting.
+- **The browser blocked our own site.** Allowing every website doesn’t work once logins are involved, so I listed the ones we trust.

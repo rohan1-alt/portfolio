@@ -1,0 +1,45 @@
+---
+order: 3
+title: PotholeRisk
+lead: "How risky is this road in Bengaluru right now?"
+blurb: "Live weather, traffic and potholes become one reading. A shared project, with a model trained on police accident records that is right 72.6% of the time on ones it hasn’t seen."
+cover: ../../assets/potholerisk.webp
+alt: "PotholeRisk showing a medium risk reading for Silk Board Junction"
+base: '#211603'
+glow: '#ffbe2e'
+repo: https://github.com/rohan1-alt/potholerisk
+app: https://potholerisk.onrender.com
+facts:
+  Made with: Python, XGBoost, Node.js
+  Team: A shared project
+---
+
+import Dots from '../../components/Dots.astro'
+
+## The problem
+
+A road in Bengaluru can be fine in the morning and dangerous after one monsoon shower. Potholes, rain, poor visibility and traffic all add up, but nobody sees them added up.
+
+## What it does
+
+The web app takes live weather, potholes and traffic for a stretch of road and turns them into one reading: low, medium or high. The key for the weather service stays on the server, so it never reaches the browser.
+
+Behind it is a second question: when an accident happens, how serious is it likely to be? For that, a model learned from 49,932 Bengaluru accident records kept by Karnataka State Police between 2016 and 2023.
+
+## How well it does
+
+<Dots />
+
+## What broke
+
+The first score looked great, and it was wrong. The model had been tested on the same records it learned from, and it did well mostly by guessing the most common answer. With a fair test, the early models scored only 38 to 45% across five levels of severity.
+
+What helped was asking a simpler question, serious or not, and using details that had been ignored, such as the type of collision and the kind of junction.
+
+## What the data said
+
+Where and when an accident happened mattered more than the weather or the road surface. Getting further would need things the records don’t have, like speed, the type of vehicle and who was driving.
+
+## Who made it
+
+This is a shared project. The web app began in a teammate’s repository, and this one adds the research notebooks and the trained model.
