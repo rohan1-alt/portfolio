@@ -52,6 +52,9 @@ const current = href => href === (path || '/') || href === '/projects' && path.s
           <span class="wheel"><span class="moon"></span><span class="sun"></span></span>
           <span class="land"></span>
         </button>
+        <button class="sound" type="button" aria-label="Sounds" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /><path class="cut" d="m16 9.5 5 5m0-5-5 5" /></svg>
+        </button>
       </nav>
       {hero && <h1 data-title>Rohan Anand</h1>}
       {hero && <p data-rise>I build secure backends, and the embedded systems that talk to them.</p>}
@@ -75,6 +78,7 @@ const current = href => href === (path || '/') || href === '/projects' && path.s
     <script>
       import '../scripts/sky.js'
       import '../scripts/dock.js'
+      import '../scripts/sound.js'
       import '../scripts/motion.js'
     </script>
   </body>

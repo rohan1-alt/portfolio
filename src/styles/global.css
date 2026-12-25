@@ -38,6 +38,11 @@ a:has(img){-webkit-user-drag:none}
 .sky{position:relative;flex:none;width:4.1rem;height:2.1rem;margin-left:.5rem;padding:0;border:0;border-radius:99px;overflow:hidden;background:linear-gradient(#050a1f,#1b2a5c);box-shadow:0 0 0 1px var(--edge);view-transition-name:sky}
 .sky:hover{background:linear-gradient(#050a1f,#1b2a5c)}
 .sky::before{content:'';position:absolute;inset:0;background:linear-gradient(#2f8fe8,#a9dcff);opacity:0}
+.sound{flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;margin-left:.35rem;padding:0;border:0;border-radius:99px;background:none;color:inherit}
+.sound:hover{background:var(--lift)}
+.sound svg{width:1.3rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sound .cut,.sound.off .wave{display:none}
+.sound.off .cut{display:inline}
 .sky span{position:absolute}
 .stars{left:0;top:0;width:1.5px;height:1.5px;border-radius:50%;box-shadow:9px 9px #fff,18px 5px #fff9,27px 12px #fff,46px 6px #fffc,54px 14px #fff,58px 7px #fff8,38px 4px #fff9,14px 17px #fff8}
 .wheel{left:50%;top:1.95rem;width:0;height:0;rotate:0deg}
@@ -258,18 +263,19 @@ dd{line-height:1.4;text-wrap:balance}
 .log dd{text-align:left;max-width:20rem}
 .kit dd{font-size:1.25rem}
 
-.contact{--text:#f4f3ef;--soft:#b4b7bc;position:relative;isolation:isolate;color:var(--text);padding-bottom:7rem;margin-top:clamp(2rem,4vw,4rem);padding-top:15rem;display:grid;justify-items:center;gap:1.1rem}
-.contact::before{content:'';position:absolute;z-index:-1;inset:-5rem 0 0;pointer-events:none;background:#000;mask:linear-gradient(transparent,rgb(0 0 0/.06) 3rem,rgb(0 0 0/.26) 7rem,rgb(0 0 0/.6) 11.5rem,rgb(0 0 0/.9) 16rem,#000 19rem)}
-.daytime .contact::before{background:linear-gradient(#2f62a8,#17356a 10rem,#000 19.5rem)}
+.contact{--text:#f4f3ef;--soft:#b4b7bc;position:relative;isolation:isolate;color:var(--text);padding-bottom:6rem;margin-top:6rem;padding-top:8rem;display:grid;justify-items:center;gap:1.1rem}
+.contact::before{content:'';position:absolute;z-index:-1;inset:-6rem 0 0;pointer-events:none;background:#000;mask:linear-gradient(transparent,rgb(0 0 0/.06) 2.5rem,rgb(0 0 0/.26) 6rem,rgb(0 0 0/.6) 9.6rem,rgb(0 0 0/.9) 13rem,#000 15.6rem)}
+.daytime body{background:linear-gradient(#000,#000) 0 calc(100% + 4px)/100% 9px no-repeat var(--bg)}
+.daytime .contact::before{background:linear-gradient(#2f62a8,#17356a 8rem,#000 16rem)}
 .contact figure{position:relative;width:min(100%,1500px);overflow:hidden}
-.contact figure img{width:100%;mask:linear-gradient(transparent,#000 30%,#000 62%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 85%,transparent);mask-composite:intersect}
-.contact figcaption{position:absolute;left:12.5%;top:46.2%;translate:-50% 0;padding-top:3.2rem;line-height:1}
+.contact figure img{width:100%;aspect-ratio:1800/694;object-fit:cover;object-position:50% 57.1%;mask:linear-gradient(transparent,#000 26%,#000 64%,transparent),linear-gradient(90deg,transparent,#000 8%,#000 85%,transparent);mask-composite:intersect}
+.contact figcaption{position:absolute;left:12.5%;top:38.3%;translate:-50% 0;padding-top:3.2rem;line-height:1}
 .contact figcaption::before{content:'';position:absolute;left:50%;top:1.7rem;height:1.1rem;border-left:1px solid var(--text)}
 .contact figure{margin-bottom:clamp(-8rem,-7vw,-2rem)}
 .contact h2{position:relative}
 .contact>p{padding-inline:1.25rem}
 .mail{font-size:clamp(1.45rem,4vw,2.6rem);letter-spacing:-.015em;padding-block:.6rem}
-.credit{font-size:.95rem;line-height:1.5;color:var(--soft);max-width:38rem;margin-top:5rem;text-wrap:balance}
+.credit{font-size:.95rem;line-height:1.5;color:var(--soft);max-width:38rem;margin-top:1.6rem;text-wrap:balance}
 
 
 .fog{position:fixed;z-index:4;inset:auto 0 0;height:8.5rem;pointer-events:none;opacity:0;transition:opacity .5s}
@@ -290,12 +296,15 @@ dd{line-height:1.4;text-wrap:balance}
   #dots{grid-template-columns:repeat(10,1fr);gap:12px}
   .dock{gap:0;font-size:clamp(.78rem,3.75vw,1rem)}
   .dock a{padding:.35rem .5em}
-  .sky{width:3.5rem;height:1.9rem;margin-left:.3rem}
+  .dock{font-size:clamp(.7rem,3.35vw,1rem)}
+  .sky{width:3.2rem;height:1.8rem;margin-left:.2rem}
+  .sound{width:1.8rem;height:1.8rem;margin-left:.15rem}
+  .sound svg{width:1.15rem}
   .wheel{top:1.8rem}
   .land{top:1.46rem}
   .fog{height:6rem}
 }
-@media(max-width:359px){.dock{font-size:.74rem;padding:.25rem}.dock a{padding:.35rem .34em}.sky{width:3rem;margin-left:.1rem}}
+@media(max-width:359px){.dock{font-size:.7rem;padding:.25rem}.dock a{padding:.35rem .28em}.sky{width:2.7rem;margin-left:.1rem}.sound{width:1.5rem;margin-left:.05rem}}
 @media(prefers-reduced-motion:no-preference){
   .dock i{transition:transform .38s cubic-bezier(.3,.9,.3,1) calc(var(--i)*22ms)}
   .glide{transition:translate .45s cubic-bezier(.25,1.25,.4,1),width .45s cubic-bezier(.25,1.25,.4,1),opacity .25s}
@@ -318,6 +327,6 @@ dd{line-height:1.4;text-wrap:balance}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.dock a:hover i{transform:translateY(-2.2em)}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 @media print{
-  body{background:#fff}
+  body,.daytime body{background:#fff}
   .top,.contact,.fog,.skip,.dock{display:none}
 }

@@ -1,4 +1,5 @@
 import { level } from './bayer.js'
+import { play } from './sound.js'
 
 const root = document.documentElement, button = document.querySelector('.sky')
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -21,6 +22,7 @@ set(root.classList.contains('daytime'))
 
 button.addEventListener('click', async () => {
   const day = !root.classList.contains('daytime')
+  play(day ? 'open' : 'close')
   try { localStorage.sky = day ? 'day' : 'night' } catch {}
   if (calm || !document.startViewTransition) return set(day)
   const photo = document.querySelector(day ? '.hero .day' : '.hero .night')
