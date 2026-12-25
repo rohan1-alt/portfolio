@@ -1,0 +1,8 @@
+---
+const { colors, shape = 'halo', start = 0, fade = false, class: name = '' } = Astro.props
+---
+<canvas class:list={['field', name]} data-colors={JSON.stringify(colors)} data-shape={shape} data-start={start} data-fade={fade || undefined} aria-hidden="true"></canvas>
+
+<script>
+  import '../scripts/field.js'
+</script>

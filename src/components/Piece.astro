@@ -1,0 +1,31 @@
+---
+const { id } = Astro.props
+const reasons = [[30, 'exact blood match'], [25, 'right organ'], [10, 'size fits'], [10, 'urgency'], [6, 'time waiting'], [-8, 'running out of time'], [8, 'nearby'], [5, 'no infection']]
+const commits = ['Show past bookings', 'Fix typo in header', 'Merge feature', 'Add rate limiting', 'Validate the email field']
+---
+<div class={`piece ${id}`} aria-hidden="true">
+  {id === 'organis' && <>
+    <div class="l"><strong data-total>0</strong><span>match score</span></div>
+    <ul class="r">{reasons.map(([n, why]) => <li data-n={n}><b>{n > 0 ? `+${n}` : `−${-n}`}</b> {why}</li>)}</ul>
+  </>}
+  {id === 'git-rewind' && <>
+    <ul class="l">{commits.map(c => <li>{c}</li>)}</ul>
+    <div class="r"><strong data-undone>0</strong><span data-say>undone</span></div>
+  </>}
+  {id === 'potholerisk' && <>
+    <div class="l grid">{Array.from({ length: 100 }, (_, i) => <i class:list={{ miss: i * 37 % 100 < 16 }}></i>)}</div>
+    <div class="r"><strong data-caught>0</strong><span>of 100 serious accidents caught</span></div>
+  </>}
+  {id === 'foodlinkai' && <>
+    <div class="l"><span>Say it’s</span><strong data-clock>1:00</strong><span>best before 7</span></div>
+    <div class="r"><span>and there are</span><strong data-meals>30</strong><span>meals to claim</span></div>
+  </>}
+  {id === 'smart-home' && <>
+    <div class="l pad">{[...'123456789*0#'].map(k => <i data-key={k}>{k}</i>)}</div>
+    <div class="r"><i class="lamp"></i><strong data-door>Locked</strong><span data-pin>PIN</span></div>
+  </>}
+  {id === 'heritage' && <>
+    <div class="l"><span>Admit one</span><strong data-museum>Indian Museum</strong><span data-city>Kolkata</span></div>
+    <div class="r ticket"><b>Heritage<br />Explorer</b><i data-stub>Booked</i></div>
+  </>}
+</div>

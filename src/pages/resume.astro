@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Resume, Rohan Anand" description="Resume of Rohan Anand, computer science student and full-stack and IoT developer in Bengaluru.">
+<p class="links print"><button type="button" onclick="print()">Print or save as PDF</button></p>
+<div class="sheet">
+<h1>Rohan Anand</h1>
+<p class="links"><a href="mailto:rohananand458@gmail.com">rohananand458@gmail.com</a><a href="https://www.linkedin.com/in/rohan--anand/">linkedin.com/in/rohan--anand</a><a href="https://github.com/rohan1-alt">github.com/rohan1-alt</a></p>
+<p>Third-year Computer Science and Engineering student building full-stack and IoT systems, with hands-on experience in backend development, secure API design and embedded systems.</p>
+<section><h2>Education</h2><div class="entries">
+<div><h3>Amrita Vishwa Vidyapeetham, Bengaluru</h3><p>B.Tech in Computer Science and Engineering, CGPA 8.03/10. Expected graduation 2028.</p></div>
+<div><h3>Christ Junior College, Bengaluru</h3><p>PCMB, 2024</p></div></div></section>
+<section><h2>Projects</h2><div class="entries">
+<div><h3>Organis, organ allocation and logistics platform</h3><p class="meta">Node.js, Express, JWT, MySQL/TiDB, Python, Playwright</p><ul><li>Built a full-stack platform with recipient matching, ML-based risk prediction and role-based dashboards for healthcare and logistics workflows.</li><li>Implemented JWT authentication, role-based access, API validation and rate limiting.</li><li>Trained a logistic regression model on simulated data (77.3% accuracy, 0.836 ROC-AUC), with unit and browser tests and Docker and Render deploy configs.</li></ul></div>
+<div><h3>Smart Home Security System</h3><p class="meta">Arduino Uno, ESP8266, C++, IoT</p><ul><li>Developed an IoT security system that unlocks with an RFID card or a keypad PIN.</li><li>Integrated PIR motion detection and Wi-Fi alerts through a Telegram bot for remote monitoring.</li><li>Wrote embedded control logic in C++ and worked in a team of three on hardware integration.</li></ul></div>
+<div><h3>FoodLinkAI, smart food waste exchange platform</h3><p class="meta">JavaScript, Python</p><ul><li>Worked in a team of three on a web platform that connects surplus food with recipients through real-time listings.</li></ul></div></div></section>
+<section><h2>Skills</h2><dl>
+<div><dt>Languages: </dt><dd>JavaScript, C++, Python, HTML/CSS, SQL</dd></div>
+<div><dt>Backend and APIs: </dt><dd>Node.js, Express, REST APIs, OpenAPI 3.0, JWT authentication</dd></div>
+<div><dt>Databases: </dt><dd>MySQL, TiDB Serverless, JSON-based data stores</dd></div>
+<div><dt>Embedded and IoT: </dt><dd>Arduino, ESP8266 (NodeMCU), RFID (MFRC522), PIR sensors, servo control</dd></div>
+<div><dt>Security and testing: </dt><dd>Cybersecurity fundamentals, input validation (Zod), rate limiting, Playwright end-to-end testing, CI/CD (GitHub Actions)</dd></div>
+<div><dt>Tools: </dt><dd>Git/GitHub, Docker, Render, VS Code</dd></div>
+<div><dt>Soft skills: </dt><dd>Communication, teamwork and collaboration, problem-solving, adaptability, time management, leadership</dd></div></dl></section>
+<section><h2>Certifications</h2><ul><li>Google Advanced Data Analytics, Google (Coursera), Oct 2026</li><li>ML Professional Certificate, IBM, Sep 2026</li><li>Generative AI in Action, IBM SkillsBuild, Feb 2026</li></ul></section>
+<section><h2>Activities</h2><ul><li>Took part in the Adobe University Hackathon 2026 with Team Avagadro</li><li>Volunteered at the registration desk for an English conference at Amrita Vishwa Vidyapeetham</li></ul></section>
+<section><h2>Languages</h2><p>English, Tamil, Kannada, Hindi</p></section>
+</div>
+</Base>
+
+<style>
+.print{padding:2.4rem 1.25rem 0}
+.sheet{max-width:50rem;margin:2rem auto 0;background:#fff;color:#111;text-align:left;font-size:1.02rem;line-height:1.5;padding:clamp(2rem,7vw,4.5rem) clamp(1.4rem,7vw,4.5rem)}
+.sheet>h1,.sheet>p,section>p,h2{text-align:center}
+h1{font-size:clamp(2.6rem,8vw,4rem);line-height:1;margin:0 0 1rem}
+section{padding-top:2rem}
+h2{font-size:1.45rem;letter-spacing:-.01em;margin-bottom:.7rem}
+h3{margin:0;font-size:1.08rem;font-weight:600;line-height:1.35}
+.links{font-variant-ligatures:none;gap:.2rem 1.4rem;margin-bottom:.9rem}
+.sheet a{text-decoration-color:currentColor}
+.entries{display:grid;gap:1rem}
+.meta{color:#555}
+ul{padding-left:1.1rem}
+dl{display:grid;gap:.2rem;padding:0}
+dt{font-weight:600;display:inline;color:inherit}
+dd{display:inline;font-size:inherit}
+@media print{
+  @page{margin:11mm 14mm}
+  .print{display:none}
+  .sheet{font-size:9.4pt;line-height:1.32;padding:0;margin:0;max-width:none}
+  h1{font-size:27pt;margin-bottom:6pt}
+  h2{font-size:12.5pt;margin-bottom:3pt}
+  section{padding-top:8pt}
+  .entries{gap:5pt}
+  h3{break-after:avoid}
+}
+</style>

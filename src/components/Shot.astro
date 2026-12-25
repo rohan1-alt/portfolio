@@ -1,0 +1,7 @@
+---
+import { Image } from 'astro:assets'
+const { src, alt = '', mode = 'scroll', sizes = '(max-width: 1000px) 94vw, 940px', eager = false } = Astro.props
+---
+<div class="shot" data-dither={mode}>
+  <Image src={src} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+</div>

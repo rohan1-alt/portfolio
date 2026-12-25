@@ -1,0 +1,28 @@
+<div class="demo lock" id="lock">
+  <p class="light" id="light" role="status"><i></i><span>Locked. The PIN is the year I graduate.</span></p>
+  <div class="keys" role="group" aria-label="Door keypad"><button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" aria-label="Star, clear">*</button><button type="button">0</button><button type="button" aria-label="Hash, enter">#</button></div>
+  <p class="note">Press # to enter and * to clear, like on the real one.</p>
+</div>
+
+<script>
+  const $ = s => document.querySelector(s)
+  const lock = $('#lock')
+  let pin = '', timer
+  const say = (state, text) => {
+    lock.classList.remove('open', 'no')
+    if (state) lock.classList.add(state)
+    $('#light span').textContent = text
+  }
+  lock.querySelector('.keys').addEventListener('click', e => {
+    const key = e.target.closest('button')?.textContent
+    if (!key) return
+    clearTimeout(timer)
+    if (key !== '#') {
+      pin = key === '*' ? '' : (pin + key).slice(-8)
+      return say('', pin || 'Cleared.')
+    }
+    pin === '2028' ? say('open', 'Unlocked. Come in.') : say('no', 'Access denied. I graduate in 2028.')
+    pin = ''
+    timer = setTimeout(() => say('', 'Locked. The PIN is the year I graduate.'), 5000)
+  })
+</script>

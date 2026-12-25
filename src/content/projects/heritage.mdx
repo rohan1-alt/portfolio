@@ -1,0 +1,37 @@
+---
+order: 6
+title: Heritage Explorer
+lead: "Tickets for six Indian museums."
+blurb: "Browse, book and look back at your visits. Real accounts, an admin panel and a cloud database, written in PHP."
+cover: ../../assets/heritage.webp
+alt: "Heritage Explorer home page showing three of the six museums"
+base: '#2a0f08'
+glow: '#ff8a5c'
+repo: https://github.com/rohan1-alt/museum-ticket-booking-
+app: https://museum-ticket-booking-hh0b.onrender.com/
+credit: Museum photos in the screenshot are from Wikimedia Commons.
+facts:
+  Made with: PHP, MySQL, Docker
+  Released: July 2026
+---
+
+## The problem
+
+I wanted to build a booking site where the booking is real: you make an account, reserve a ticket, close the tab, and it’s still there tomorrow.
+
+## What I built
+
+One site for six museums: the Indian Museum and Victoria Memorial in Kolkata, the National Museum in Delhi, CSMVS in Mumbai, the Government Museum in Chennai and Salar Jung in Hyderabad. Each has its own page and booking form. You can see your past bookings, and admins can see all of them.
+
+## Keeping it safe
+
+Passwords are hashed, never stored as text. Every form that writes to the database carries a one-time token, so another website can’t submit a booking in your name. The admin page checks who you are before it shows anything.
+
+## What broke
+
+- **Pictures kept disappearing.** They were linked from search thumbnails that came and went. I replaced them with properly licensed photos from Wikimedia Commons.
+- **Pop-ups got in the way.** Every message was a browser alert you had to dismiss, so I swapped them for small notices.
+
+## Putting it online
+
+It runs in a Docker container on Render, with a free TiDB Cloud database. The free server goes to sleep, so the first visit can take a little while.

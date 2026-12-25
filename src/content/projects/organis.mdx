@@ -1,0 +1,44 @@
+---
+order: 1
+title: Organis
+lead: "Matches donor organs to the patients who need them."
+blurb: "Every match shows the reason behind its score. Doctors, logistics staff and admins each get their own console, with secure login, checked input and 24 tests behind it."
+cover: ../../assets/organis.webp
+alt: "Organis ranking a donor kidney for a patient, with the reasons behind its score"
+base: '#26070f'
+glow: '#ff5f7d'
+repo: https://github.com/rohan1-alt/organis
+facts:
+  Made with: Node.js, Express, MySQL, Python
+  Released: August 2026
+---
+
+import Matching from '../../components/Matching.astro'
+
+## The problem
+
+An organ outside the body is on a clock. A heart has about four hours and a kidney about a day. Whoever makes the match has to weigh blood group, body size, urgency, waiting time, distance and that clock, all at once.
+
+## What I built
+
+Organis scores every available organ against a patient and ranks them. Each point comes with its reason, so a doctor can check the ranking instead of trusting it blindly. It started as a single HTML file with fake data, and grew into a real app with a server, a database and three consoles: one for doctors, one for logistics staff and one for admins.
+
+## Try the matching
+
+<Matching />
+
+## A second opinion
+
+Next to the rules sits a small machine learning model. It learned from simulated pairs of organs and patients, because real transplant records need ethics approval. On 1,200 pairs it had never seen, it was right 77.3% of the time. That shows the pipeline works. It says nothing about real patients, and the project says so too.
+
+## What broke
+
+- **A wrong password cleared the form.** The app treated every refused request as an expired session, including a mistyped login.
+- **Restarting the server logged everyone out.** It made a new signing key on every start, so old logins stopped working.
+- **Correct passwords got blocked.** The login limit counted successful logins too. Now only failed ones count.
+
+The browser tests caught two of these. The unit tests alone would have missed them.
+
+## What’s missing
+
+Distance is a simple list of eight hospitals, not real travel time, so that is the first thing to replace. There is no two-step login yet either.

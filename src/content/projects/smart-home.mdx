@@ -1,0 +1,41 @@
+---
+order: 5
+title: Smart Home Security
+lead: "A door that opens for a card or a PIN."
+blurb: "An Arduino Uno runs the lock. When something moves, an ESP8266 sends a message to your phone on Telegram. Built by a team of three."
+cover: ../../assets/smart-home.webp
+alt: "Illustration of the Telegram alerts: Bot started up, Motion detected, Motion detected"
+credit: An illustration of the alerts the lock sends on Telegram.
+base: '#061a30'
+glow: '#45a2ff'
+repo: https://github.com/rohan1-alt/Smart-Home-Security-System-Using-Arduino-ESP8266
+facts:
+  Made with: Arduino Uno, ESP8266, C++
+  Team: Three people
+---
+
+import Door from '../../components/Door.astro'
+
+## The problem
+
+We wanted a door lock that is cheap to build, doesn’t depend on one key, and tells you when someone is around. It was our project for a programming course at university.
+
+## What we built
+
+Two small boards share the work. An Arduino Uno handles the door: it reads the card or the PIN, turns a servo to unlock, lights a green or red LED and sounds a buzzer. An ESP8266 handles the outside world: it watches a motion sensor and sends a Telegram message over Wi-Fi when something moves.
+
+## Try the door
+
+<Door />
+
+## Why two boards
+
+The Uno has no Wi-Fi, and the lock shouldn’t need any. With the alerts on a separate board, the door keeps working even when the internet doesn’t.
+
+## What’s in it
+
+An Arduino Uno, an ESP8266 NodeMCU, an RC522 card reader, a 4 by 4 keypad, a motion sensor, a small servo, a buzzer, two LEDs and a breadboard full of jumper wires.
+
+## What’s next
+
+Ideas we wrote down for later: a fingerprint reader, a mobile app, and several sensors talking to each other.

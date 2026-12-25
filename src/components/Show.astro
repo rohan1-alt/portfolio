@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets'
+import Field from './Field.astro'
+import Links from './Links.astro'
+import Piece from './Piece.astro'
+const { projects } = Astro.props
+---
+<section class="show" id="projects" aria-label="Projects" style={`--n:${projects.length}`}>
+  <div class="pin">
+    <Field colors={projects.map(p => [p.data.base, p.data.glow])} />
+    <nav class="tabs" aria-label="Jump to a project">
+      {projects.map(p => <button type="button"><span>{p.data.title}</span></button>)}
+    </nav>
+    <ul>
+      {projects.map(project => (
+        <li>
+          <div class="words">
+            <h2><a href={`/projects/${project.id}`}>{project.data.title}</a></h2>
+            <p class="lead">{project.data.lead}</p>
+            <Links project={project} study short />
+          </div>
+          <a class="screen" href={`/projects/${project.id}`} tabindex="-1" aria-hidden="true"><Image src={project.data.cover} alt="" widths={[600, 1000, 1600]} sizes="(max-width: 999px) 92vw, 62vw" /></a>
+          <Piece id={project.id} />
+        </li>
+      ))}
+    </ul>
+    <canvas class="melt" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<script>
+  import '../scripts/show.js'
+</script>

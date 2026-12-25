@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/jost'
+import '../styles/global.css'
+import { Image } from 'astro:assets'
+import astronaut from '../assets/astronaut.webp'
+import day from '../assets/astronaut-day.webp'
+import india from '../assets/india.webp'
+
+const { title, description, hero = false } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '')
+const nav = [['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/resume', 'Resume'], ['#contact', 'Contact']]
+const current = href => href === (path || '/') || href === '/projects' && path.startsWith('/projects/')
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.svg" />
+    <script is:inline>
+      document.documentElement.classList.add('js')
+      try { if (localStorage.sky === 'day') document.documentElement.classList.add('daytime') } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class={hero ? 'hero' : 'top'}>
+      {hero && <Image src={astronaut} class="night" alt="An astronaut floating free, far above a blue and white Earth" widths={[960, 1920]} sizes="max(110vw, 880px)" loading="eager" fetchpriority="high" />}
+      {hero && <Image src={day} class="day" alt="An astronaut floating free in a bright sky, far above a blue and white Earth" widths={[960, 1920]} sizes="max(110vw, 880px)" />}
+      <nav class="dock" aria-label="Main">
+        <span class="glide" aria-hidden="true"></span>
+        {nav.map(([href, name]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{name}</a>)}
+        <button class="sky" type="button" role="switch" aria-checked="false" aria-label="Daylight">
+          <span class="stars"></span><span class="cloud"></span>
+          <span class="wheel"><span class="moon"></span><span class="sun"></span></span>
+          <span class="land"></span>
+        </button>
+      </nav>
+      {hero && <h1 data-title>Rohan Anand</h1>}
+      {hero && <p data-rise>I build secure backends, and the embedded systems that talk to them.</p>}
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="contact" id="contact">
+      <figure>
+        <Image src={india} alt="South India at night from the space station, with the lights of Bengaluru and Chennai" widths={[900, 1800]} sizes="(max-width: 700px) 190vw, 1500px" />
+        <figcaption>Bengaluru</figcaption>
+      </figure>
+      <h2>I’m down here.</h2>
+      <p class="lead">Open to internships, hackathon teams and interesting builds.</p>
+      <p class="mail"><a href="mailto:rohananand458@gmail.com">rohananand458@gmail.com</a></p>
+      <p class="links"><a href="https://github.com/rohan1-alt">GitHub</a><a href="https://www.linkedin.com/in/rohan--anand/">LinkedIn</a></p>
+      <p class="credit">Space photographs by NASA.</p>
+    </footer>
+
+    <div class="fog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <script>
+      import '../scripts/sky.js'
+      import '../scripts/dock.js'
+      import '../scripts/motion.js'
+    </script>
+  </body>
+</html>

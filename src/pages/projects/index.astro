@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Field from '../../components/Field.astro'
+import Links from '../../components/Links.astro'
+import Shot from '../../components/Shot.astro'
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+---
+<Base title="Projects by Rohan Anand" description="Six projects by Rohan Anand, from organ matching to a door lock, each with a case study and code on GitHub.">
+  <Field class="room" shape="sides" colors={projects.map(p => [p.data.base, p.data.glow])} />
+  <h1 class="title" data-title>Projects</h1>
+  <div class="peek" aria-hidden="true">
+    {projects.map(project => <div><Shot src={project.data.cover} mode="manual" sizes="520px" /></div>)}
+  </div>
+  <ul class="index">
+    {projects.map(project => (
+      <li>
+        <a class="peel" href={`/projects/${project.id}`} tabindex="-1" aria-hidden="true"><Shot src={project.data.cover} /></a>
+        <h2><a href={`/projects/${project.id}`}>{project.data.title}</a></h2>
+        <p>{project.data.lead}</p>
+        <Links project={project} study />
+      </li>
+    ))}
+  </ul>
+</Base>

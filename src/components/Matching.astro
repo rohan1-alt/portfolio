@@ -1,0 +1,45 @@
+<div class="demo match">
+  <form id="patient">
+    <label>Blood group <select name="blood"><option>A+</option><option>A-</option><option selected>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+    <label>Urgency <select name="urgency"><option>Critical</option><option selected>High</option><option>Medium</option><option>Low</option></select></label>
+    <label>Months waiting <input name="months" type="range" min="0" max="6" value="3"></label>
+  </form>
+  <ol id="ranks" aria-live="polite"></ol>
+  <p class="note">A patient in Bengaluru needs a kidney. The kidneys are made up, the scoring weights are the ones Organis uses. Not medical advice.</p>
+</div>
+
+<script>
+  const $ = s => document.querySelector(s)
+  const HOSPITALS = ['AIIMS Delhi', 'Fortis Mumbai', 'Apollo Chennai', 'Medanta Gurugram', 'KEM Mumbai', 'NIMHANS Bengaluru', 'PGI Chandigarh', 'SGPGI Lucknow']
+  const GIVES = { 'O-': 'O- O+ A- A+ B- B+ AB- AB+', 'O+': 'O+ A+ B+ AB+', 'A-': 'A- A+ AB- AB+', 'A+': 'A+ AB+', 'B-': 'B- B+ AB- AB+', 'B+': 'B+ AB+', 'AB-': 'AB- AB+', 'AB+': 'AB+' }
+  const KIDNEYS = [
+    { at: 'NIMHANS Bengaluru', blood: 'B+', left: 26, size: 'Medium' },
+    { at: 'Apollo Chennai', blood: 'O+', left: 82, size: 'Any' },
+    { at: 'KEM Mumbai', blood: 'A+', left: 64, size: 'Medium' },
+    { at: 'AIIMS Delhi', blood: 'O-', left: 48, size: 'Large' }
+  ]
+  function score(o, p) {
+    const why = [], add = (n, label) => { if (n) why.push([n, label]) }
+    if (o.blood === p.blood) add(30, 'exact blood match')
+    else if (GIVES[o.blood].split(' ').includes(p.blood)) add(15, 'compatible blood')
+    else add(-50, 'incompatible blood')
+    add(25, 'right organ')
+    o.size === 'Any' || o.size === p.size ? add(10, 'size fits') : add(-5, 'size mismatch')
+    add({ Critical: 15, High: 10, Medium: 5, Low: 0 }[p.urgency], 'urgency')
+    add(Math.min(p.months, 5) * 2, 'time waiting')
+    if (o.left < 15) add(-20, 'almost out of time')
+    else if (o.left < 30) add(-8, 'running out of time')
+    else if (o.left > 70) add(8, 'plenty of time')
+    add(Math.max(0, 8 - Math.abs(HOSPITALS.indexOf(o.at) - HOSPITALS.indexOf(p.at)) * 2), 'nearby')
+    add(5, 'no infection')
+    return { total: Math.max(0, why.reduce((s, [n]) => s + n, 0)), why }
+  }
+  function rank() {
+    const f = new FormData($('#patient'))
+    const p = { blood: f.get('blood'), urgency: f.get('urgency'), months: +f.get('months'), size: 'Medium', at: 'NIMHANS Bengaluru' }
+    $('#ranks').innerHTML = KIDNEYS.map(o => ({ o, ...score(o, p) })).filter(r => r.total > 0).sort((a, b) => b.total - a.total)
+      .map(({ o, total, why }) => `<li><strong>${total}</strong><b>${o.at}, ${o.blood}, ${o.left}% of its time left</b><span>${why.map(([n, l]) => `${n > 0 ? '+' : '−'}${Math.abs(n)} ${l}`).join(', ')}</span></li>`).join('')
+  }
+  rank()
+  $('#patient').addEventListener('input', rank)
+</script>

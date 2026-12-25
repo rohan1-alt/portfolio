@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content'
+import Base from '../../layouts/Base.astro'
+import Field from '../../components/Field.astro'
+import Links from '../../components/Links.astro'
+import Shot from '../../components/Shot.astro'
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+  return projects.map((project, i) => ({ params: { id: project.id }, props: { project, next: projects[(i + 1) % projects.length] } }))
+}
+
+const { project, next } = Astro.props
+const { title, lead, cover, alt, credit, facts } = project.data
+const { Content } = await render(project)
+---
+<Base title={`${title}, a case study by Rohan Anand`} description={lead}>
+  <Field class="top-glow" start={1} fade colors={[[project.data.base, project.data.glow]]} />
+  <article class="case">
+    <header>
+      <h1 data-title>{title}</h1>
+      <p class="lead" data-rise>{lead}</p>
+      <Links project={project} />
+      <dl>{Object.entries(facts).map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+    </header>
+    <Shot src={cover} alt={alt} eager />
+    {credit && <p class="note">{credit}</p>}
+    <div class="story"><Content /></div>
+    <Links project={project} />
+  </article>
+  <a class="next" href={`/projects/${next.id}`}>
+    <Field start={1} colors={[[next.data.base, next.data.glow]]} />
+    <span>Next project</span>
+    <strong>{next.data.title}</strong>
+    <Shot src={next.data.cover} />
+  </a>
+</Base>
