@@ -6,6 +6,8 @@ import './dither.js'
 gsap.registerPlugin(ScrollTrigger, SplitText)
 const all = s => gsap.utils.toArray(s)
 
+addEventListener('dragstart', e => e.target.closest?.('img, a:has(img)') && e.preventDefault())
+
 const fog = document.querySelector('.fog')
 const clearFog = () => {
   const left = document.documentElement.scrollHeight - innerHeight - scrollY

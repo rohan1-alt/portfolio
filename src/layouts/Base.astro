@@ -8,6 +8,8 @@ import india from '../assets/india.webp'
 
 const { title, description, hero = false } = Astro.props
 const path = Astro.url.pathname.replace(/\/$/, '')
+const page = path.split('/').pop() || 'home'
+const url = to => new URL(to, Astro.site ?? Astro.url).href
 const nav = [['/', 'Home'], ['/projects', 'Projects'], ['/about', 'About'], ['/resume', 'Resume'], ['#contact', 'Contact']]
 const current = href => href === (path || '/') || href === '/projects' && path.startsWith('/projects/')
 ---
@@ -20,6 +22,15 @@ const current = href => href === (path || '/') || href === '/projects' && path.s
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {page !== '404' && <>
+      <meta property="og:url" content={url(path || '/')} />
+      <meta property="og:image" content={url(`/cards/${page}.jpg`)} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={title} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </>}
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" />
     <script is:inline>

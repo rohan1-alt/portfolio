@@ -19,7 +19,7 @@ const { projects } = Astro.props
             <p class="lead">{project.data.lead}</p>
             <Links project={project} study short />
           </div>
-          <a class="screen" href={`/projects/${project.id}`} tabindex="-1" aria-hidden="true"><Image src={project.data.cover} alt="" widths={[600, 1000, 1600]} sizes="(max-width: 999px) 92vw, 62vw" /></a>
+          <a class="screen" href={`/projects/${project.id}`} tabindex="-1" aria-hidden="true"><Image src={project.data.cover} alt="" widths={[720, 1100, 1800, 2400]} quality={88} sizes="(max-width: 999px) 92vw, 62vw" /></a>
           <Piece id={project.id} />
         </li>
       ))}

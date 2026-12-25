@@ -140,6 +140,8 @@ if (show && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       else glow.set(i + 1, i + 2, t)
       melt(scenes[i].img, end ? 0 : t)
       pin.style.setProperty('--flip', end ? 0 : Math.sin(t * Math.PI))
+      pin.style.setProperty('--in', clamp(1 - p / .16))
+      pin.style.maskImage = end && t ? `linear-gradient(#000 ${100 - t * 45}%, transparent)` : ''
       const now = !end && t > .5 ? i + 1 : i
       tabs.forEach((tab, k) => tab.toggleAttribute('aria-current', k === now))
     }
