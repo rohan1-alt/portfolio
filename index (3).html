@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rohan Anand – Portfolio</title>
+<meta name="claude:search" content="Portfolio of Rohan Anand, a computer science student building full-stack and IoT projects. Pixel-art space theme with a live starfield, shooting stars, drifting planets and a floating astronaut, plus readable project cards linked to GitHub, a skills section and a separate resume page. Similar to a polished developer portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600">
+<style>
+:root{--bg:#05050f;--ink:#f1f3ff;--txt:#d8dcf5;--mute:#b0b6dc;--line:rgba(150,160,255,.3);--coral:#ff7b72;--gold:#ffd166;--cyan:#7fe3ff;--lav:#b9a3ff;--panel:rgba(10,12,38,.93);
+--px:'Press Start 2P','Courier New',monospace;--sil:'Silkscreen','Courier New',monospace;--head:'Space Grotesk','Segoe UI',sans-serif;--body:'Inter','Segoe UI',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 1.02rem/1.7 var(--body);overflow-x:hidden}
+#road{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,4,14,.78),rgba(4,4,14,.45) 55%,rgba(4,4,14,.1))}
+main{position:relative;z-index:2}
+a{color:inherit}
+.nav{position:fixed;top:0;left:0;right:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem max(5vw,1rem);padding-top:calc(.7rem + env(safe-area-inset-top,0px));background:rgba(6,7,24,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .brand{font-family:var(--px);font-size:.8rem;color:var(--gold);text-decoration:none}
+.nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--txt);transition:color .2s}
+.nav ul a:hover{color:var(--cyan)}
+.nav .cv{font-weight:600;color:#10122e;background:var(--gold);padding:.35rem 1rem;border-radius:6px;text-decoration:none;font-size:.9rem}
+.nav .cv:hover{background:#fff}
+section{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:11vh 6vw;max-width:1040px;margin:0 auto}
+section#top{min-height:100vh;padding-top:16vh}
+h1,h2,h3{margin:0;font-weight:600}
+h1{font-family:var(--px);font-size:clamp(1.8rem,6.4vw,4.1rem);line-height:1.35;color:#fff;font-weight:400;text-shadow:4px 4px 0 #3b2a8f}
+.eyebrow{font-family:var(--sil);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 1.4rem}
+h2{font-family:var(--head);font-size:clamp(1.8rem,3.6vw,2.5rem);margin-bottom:1.8rem;color:#fff;display:flex;align-items:center;gap:.9rem;letter-spacing:-.01em}
+h2::before{content:'';width:14px;height:14px;background:var(--gold);box-shadow:5px 5px 0 var(--coral);flex:none}
+h3{font-family:var(--head)}
+.ch{display:inline-block;opacity:0;transform:translateY(30%);animation:rise .7s steps(5,end) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.role{font-family:var(--head);font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--gold);margin:1.6rem 0 .6rem;font-weight:500}
+.lead{max-width:36rem;color:var(--txt);font-size:1.12rem;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.pills span{font-size:.85rem;font-weight:500;padding:.3rem .8rem;border:1px solid var(--line);border-radius:99px;background:rgba(10,12,38,.7);color:var(--ink)}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem}
+a.btn{text-decoration:none;padding:.65rem 1.3rem;font-weight:600;font-size:.95rem;color:var(--ink);background:rgba(10,12,38,.85);border:1px solid #6c74e8;border-radius:8px;transition:background .25s,color .25s,transform .25s,border-color .25s}
+a.btn.main{background:var(--gold);color:#12142f;border-color:var(--gold)}
+a.btn:hover,a.btn:focus-visible{background:#fff;color:#12142f;border-color:#fff;transform:translateY(-2px);outline:none}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.7rem}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:start}
+.about p{margin:0;color:var(--txt);font-size:1.08rem}
+.stat{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}.stat b{font-weight:600;color:var(--gold);text-align:right}
+.proj{display:grid;gap:1.1rem}
+a.card{position:relative;display:block;text-decoration:none;transition:transform .3s ease,border-color .3s,box-shadow .3s}
+a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 14px 34px rgba(0,0,0,.45);outline:none}
+.card h3{font-size:1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#fff}
+.card h3 em{font-style:normal;font-family:var(--body);font-size:.88rem;color:var(--cyan);font-weight:600;align-self:center;transition:transform .3s}
+a.card:hover h3 em{transform:translateX(4px)}
+.card small{color:var(--mute);font-size:.95rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+.tags span{font-size:.78rem;font-weight:500;padding:.12rem .65rem;border-radius:99px;border:1px solid var(--line);color:var(--lav)}
+.card ul{margin:0;padding-left:1.2rem;color:var(--txt)}.card li{margin:.3rem 0}
+.more{margin-top:1.3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+.more a{text-decoration:none;color:var(--mute);padding:.8rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:.92rem;transition:border-color .25s,transform .25s}
+.more a:hover{border-color:var(--gold);transform:translateY(-2px)}.more b{display:block;color:var(--ink);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.skills h3{font-size:1.05rem;color:var(--gold);margin-bottom:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{font-size:.85rem;padding:.2rem .65rem;border-radius:6px;background:rgba(120,130,255,.14);border:1px solid var(--line);color:var(--ink)}
+.resume h3{font-family:var(--sil);font-size:.82rem;letter-spacing:.14em;color:var(--cyan);margin:1.8rem 0 .6rem;padding-bottom:.4rem;border-bottom:1px solid var(--line);font-weight:700}
+.resume h3:first-of-type{margin-top:1.2rem}
+.resume p,.resume li{margin:.25rem 0;font-size:1rem;color:var(--txt)}
+.resume ul{padding-left:1.2rem;margin:.3rem 0 .8rem}
+.row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.row b,.resume b{font-weight:600;color:#fff}.dim{color:var(--mute)}
+.resume .name{font-family:var(--px);font-size:1.3rem;margin:0 0 .6rem;color:var(--gold)}
+#rpage section{min-height:0;justify-content:flex-start;padding:1rem 6vw 6rem}
+.back{max-width:1040px;margin:0 auto;padding:calc(12vh) 6vw 0}
+.contact h2{font-size:clamp(2.2rem,6vw,4rem)}
+.strip{position:relative;z-index:2;overflow:hidden;border-block:1px solid var(--line);background:rgba(8,9,30,.85);padding:.8rem 0}
+.strip div{display:flex;width:max-content;animation:slide 55s linear infinite;font-family:var(--px);font-size:.75rem;white-space:nowrap;color:var(--lav)}
+.strip span{padding:0 1.2rem}.strip span:nth-child(4n+1){color:var(--gold)}.strip span:nth-child(4n+3){color:var(--cyan)}.strip i{font-style:normal;color:var(--coral)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--coral));z-index:9}
+footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:.9rem;padding:2rem 1rem 4rem}
+@media(max-width:760px){.about{grid-template-columns:1fr}.nav ul{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.ch{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="road" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">RA</a>
+<ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li><li><a href="https://github.com/rohan1-alt" target="_blank" rel="noopener">GitHub</a></li></ul>
+<a class="cv" href="#resume">Resume</a></nav>
+<main>
+<div id="home">
+<section id="top">
+  <p class="eyebrow">Computer Science &amp; Engineering · Bengaluru</p>
+  <h1>Rohan Anand</h1>
+  <div class="role">Full-stack and IoT developer</div>
+  <p class="lead">Third-year CSE student at Amrita Vishwa Vidyapeetham. I build secure backends and the embedded systems that talk to them.</p>
+  <div class="pills"><span>CGPA 8.03 / 10</span><span>Node.js · Python · C++</span><span>Open to internships</span></div>
+  <div class="cta"><a class="btn main" href="#projects">View projects</a><a class="btn" href="#resume">Resume</a><a class="btn" href="https://github.com/rohan1-alt" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/rohan--anand/" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+<div class="strip" aria-hidden="true"><div><span>JavaScript</span><span><i>★</i></span><span>Node.js</span><span><i>★</i></span><span>Python</span><span><i>★</i></span><span>C++</span><span><i>★</i></span><span>SQL</span><span><i>★</i></span><span>Express</span><span><i>★</i></span><span>JWT</span><span><i>★</i></span><span>Docker</span><span><i>★</i></span><span>ESP8266</span><span><i>★</i></span><span>Arduino</span><span><i>★</i></span><span>Playwright</span><span><i>★</i></span><span>GitHub Actions</span><span><i>★</i></span><span>JavaScript</span><span><i>★</i></span><span>Node.js</span><span><i>★</i></span><span>Python</span><span><i>★</i></span><span>C++</span><span><i>★</i></span><span>SQL</span><span><i>★</i></span><span>Express</span><span><i>★</i></span><span>JWT</span><span><i>★</i></span><span>Docker</span><span><i>★</i></span><span>ESP8266</span><span><i>★</i></span><span>Arduino</span><span><i>★</i></span><span>Playwright</span><span><i>★</i></span><span>GitHub Actions</span><span><i>★</i></span></div></div>
+<section id="about">
+  <h2 class="rv">About</h2>
+  <div class="about">
+    <div class="rv"><p>I enjoy building systems that do something real: matching organ donors to recipients, securing a door with two factors, moving surplus food to people who need it. I also care about the less visible parts, such as input validation, rate limiting, and tests that run on every push.</p></div>
+    <div class="panel rv">
+      <div class="stat"><span>Degree</span><b>B.Tech CSE</b></div>
+      <div class="stat"><span>University</span><b>Amrita Vishwa Vidyapeetham</b></div>
+      <div class="stat"><span>CGPA</span><b>8.03 / 10</b></div>
+      <div class="stat"><span>Graduating</span><b>2028</b></div>
+      <div class="stat"><span>Hackathon</span><b>Adobe University 2026</b></div>
+    </div>
+  </div>
+</section>
+<section id="projects">
+  <h2 class="rv">Projects</h2>
+  <div class="proj">
+    <a class="panel card rv" href="https://github.com/rohan1-alt/organis" target="_blank" rel="noopener"><h3>Organis <em>View on GitHub ↗</em></h3><small>Organ allocation and logistics platform</small>
+      <div class="tags"><span>Node.js</span><span>Express</span><span>JWT</span><span>MySQL/TiDB</span><span>Python</span><span>Playwright</span></div>
+      <ul><li>Recipient matching, ML risk prediction and role-based dashboards.</li><li>JWT auth, RBAC, API validation and rate limiting.</li><li>77.3% accuracy and 0.836 ROC-AUC, with GitHub Actions CI/CD and Docker deploys on Render.</li></ul></a>
+    <a class="panel card rv" href="https://github.com/rohan1-alt/Smart-Home-Security-System-Using-Arduino-ESP8266" target="_blank" rel="noopener"><h3>Smart Home Security System <em>View on GitHub ↗</em></h3><small>IoT, team of three</small>
+      <div class="tags"><span>Arduino Uno</span><span>ESP8266</span><span>C++</span><span>RFID</span></div>
+      <ul><li>Two-factor entry with an RFID tag and a keypad code.</li><li>PIR motion alerts sent over Wi-Fi to a Telegram bot.</li></ul></a>
+    <a class="panel card rv" href="https://github.com/rohan1-alt/FoodLinkAI" target="_blank" rel="noopener"><h3>FoodLinkAI <em>View on GitHub ↗</em></h3><small>Smart food waste exchange platform</small>
+      <div class="tags"><span>JavaScript</span></div>
+      <ul><li>Connects surplus food sources with recipients through real-time listings.</li></ul></a>
+  </div>
+  <div class="more rv">
+    <a href="https://github.com/rohan1-alt/museum-ticket-booking-" target="_blank" rel="noopener"><b>museum-ticket-booking</b>Online exhibition ticket booking</a>
+    <a href="https://github.com/rohan1-alt/git-rewind" target="_blank" rel="noopener"><b>git-rewind</b>A safe way to undo changes</a>
+    <a href="https://github.com/rohan1-alt/potholerisk" target="_blank" rel="noopener"><b>potholerisk</b>Jupyter notebook</a>
+  </div>
+</section><section id="skills"><h2 class="rv">Technical skills</h2><div class="skills"><div class="panel rv"><h3>Languages</h3><div class="chips"><span>JavaScript</span><span>C++</span><span>Python</span><span>HTML/CSS</span><span>SQL</span></div></div><div class="panel rv"><h3>Backend &amp; APIs</h3><div class="chips"><span>Node.js</span><span>Express</span><span>REST APIs</span><span>OpenAPI 3.0</span><span>JWT Authentication</span></div></div><div class="panel rv"><h3>Databases</h3><div class="chips"><span>MySQL</span><span>TiDB Serverless</span><span>JSON-based data stores</span></div></div><div class="panel rv"><h3>Embedded / IoT</h3><div class="chips"><span>Arduino</span><span>ESP8266 (NodeMCU)</span><span>RFID (MFRC522)</span><span>PIR Sensors</span><span>Servo Control</span></div></div><div class="panel rv"><h3>Security &amp; Testing</h3><div class="chips"><span>Cybersecurity Fundamentals</span><span>Input Validation (Zod)</span><span>Rate Limiting</span><span>Playwright E2E</span><span>CI/CD (GitHub Actions)</span></div></div><div class="panel rv"><h3>Tools</h3><div class="chips"><span>Git/GitHub</span><span>Docker</span><span>Render</span><span>VS Code</span></div></div></div></section>
+<section id="contact" class="contact">
+  <h2 class="rv">Let’s talk</h2>
+  <p class="lead rv">Open to internships, hackathon teams and interesting builds. The fastest way to reach me is email.</p>
+  <div class="cta rv"><a class="btn main" href="mailto:rohananand458@gmail.com">rohananand458@gmail.com</a><a class="btn" href="https://github.com/rohan1-alt" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/rohan--anand/" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+<footer>Rohan Anand · Bengaluru</footer>
+</div>
+<div id="rpage" hidden>
+<div class="back"><a class="btn" href="#top">← Back to home</a></div>
+<section id="resume" class="resume">
+  <h2 class="rv">Resume</h2>
+  <div class="panel rv">
+    <p class="name">Rohan Anand</p>
+    <p class="dim">rohananand458@gmail.com | linkedin.com/in/rohan--anand | github.com/rohan1-alt</p>
+    <p>A third-year Computer Science and Engineering student passionate about building full-stack and IoT systems, with hands-on experience in backend development, secure API design, and embedded systems.</p>
+
+    <h3>EDUCATION</h3>
+    <div class="row"><b>Amrita Vishwa Vidyapeetham</b><span class="dim">Bengaluru</span></div>
+    <div class="row"><span>B.Tech in Computer Science and Engineering; CGPA: 8.03/10</span><span class="dim">Expected Graduation: 2028</span></div>
+    <div class="row" style="margin-top:.6rem"><b>Christ Junior College</b><span class="dim">Bengaluru</span></div>
+    <div class="row"><span>PCMB</span><span class="dim">2024</span></div>
+
+    <h3>TECHNICAL SKILLS</h3>
+    <p><b>Languages:</b> JavaScript, C++, Python, HTML/CSS, SQL</p>
+    <p><b>Backend &amp; APIs:</b> Node.js, Express, REST APIs, OpenAPI 3.0, JWT Authentication</p>
+    <p><b>Databases:</b> MySQL, TiDB Serverless, JSON-based data stores</p>
+    <p><b>Embedded / IoT:</b> Arduino, ESP8266 (NodeMCU), RFID (MFRC522), PIR Sensors, Servo Control</p>
+    <p><b>Security &amp; Testing:</b> Cybersecurity Fundamentals, Input Validation (Zod), Rate Limiting, Playwright E2E Testing, CI/CD (GitHub Actions)</p>
+    <p><b>Tools:</b> Git/GitHub, Docker, Render, VS Code</p>
+
+    <h3>SOFT SKILLS</h3>
+    <p>Communication, Teamwork &amp; Collaboration, Problem-Solving, Adaptability, Time Management, Leadership</p>
+
+    <h3>PROJECTS</h3>
+    <p><b>Organis – Organ Allocation &amp; Logistics Platform</b> <span class="dim">Node.js, Express, JWT, MySQL/TiDB, Python, Playwright</span></p>
+    <ul><li>Built a full-stack organ allocation platform with recipient matching, ML-based risk prediction, and role-based dashboards for healthcare and logistics workflows.</li><li>Implemented secure JWT authentication, RBAC, API validation, and rate limiting to ensure system security and reliability.</li><li>Developed a logistic regression model (77.3% accuracy, 0.836 ROC-AUC), integrated CI/CD with GitHub Actions, and enabled deployment via Docker and Render.</li></ul>
+    <p><b>Smart Home Security System</b> <span class="dim">Arduino Uno, ESP8266, C++, IoT</span></p>
+    <ul><li>Developed an IoT-based smart security system with RFID and keypad-based dual-factor authentication.</li><li>Integrated PIR motion detection and ESP8266 Wi-Fi alerts through a Telegram bot for remote monitoring.</li><li>Implemented embedded control logic in C++ and collaborated in a 3-member team for hardware integration.</li></ul>
+    <p><b>FoodLinkAI – Smart Food Waste Exchange Platform</b> <span class="dim">JavaScript</span></p>
+    <ul><li>Developed a web platform connecting surplus food sources with recipients to reduce food waste through a real-time exchange and listing system</li></ul>
+
+    <h3>CERTIFICATIONS</h3>
+    <ul><li>Generative AI in Action – IBM SkillsBuild (Feb 2026)</li><li>ML Professional Certificate – IBM (Sep 2026)</li><li>Google Advanced Data Analytics – GOOGLE (Coursera) (Oct 2026)</li></ul>
+
+    <h3>ACHIEVEMENTS &amp; EXTRACURRICULAR</h3>
+    <ul><li>Participated in Adobe University Hackathon 2026 as part of Team Avagadro</li><li>Volunteered at the registration desk for an English conference at Amrita Vishwa Vidyapeetham</li></ul>
+
+    <h3>LANGUAGES</h3>
+    <p>English, Tamil, Kannada, Hindi</p>
+  </div>
+</section>
+<footer>Rohan Anand · Bengaluru</footer>
+</div>
+</main>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var c=document.getElementById('road'),x=c.getContext('2d'),W,H,S,w,h,t=rm?8:0,tx=0,ty=0,prev=performance.now(),stars,sparks,shoots=[],nextS=1.5,puffs=[],pT=0,P=[];
+var prog=document.getElementById('prog');
+function R(seed){return function(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function planet(r,pal,o){o=o||{};var rg=o.ring?Math.round(r*1.9):0,sz=2*(r+rg)+4,cv=document.createElement('canvas');cv.width=cv.height=sz;var g=cv.getContext('2d'),rd=R(o.seed||7),sp=[];
+ for(var i=0;i<(o.spots||0);i++){var a=rd()*6.28,d=rd()*r*.75;sp.push([Math.cos(a)*d,Math.sin(a)*d,1+rd()*r*.22,o.sc[i%o.sc.length]])}
+ for(var yy=0;yy<sz;yy++)for(var xx=0;xx<sz;xx++){var dx=xx-sz/2+.5,dy=yy-sz/2+.5,inD=dx*dx+dy*dy<=r*r,col=null;
+  if(o.ring){var ey=dy-dx*.28,e=dx*dx/((r*1.85)*(r*1.85))+ey*ey/((r*.4)*(r*.4));if(e<=1&&e>=.52&&(ey>0||!inD))col=e>.78?o.rc[0]:o.rc[1]}
+  if(!col&&inD){var l=-(dx*.5+dy*.62)/r;col=l>.3?pal[0]:l>-.25?pal[1]:pal[2];
+   if(o.bands&&l>-.25&&Math.floor((dy+r)/3)%2==0)col=pal[3];
+   for(var k=0;k<sp.length;k++){var q=sp[k];if((dx-q[0])*(dx-q[0])+(dy-q[1])*(dy-q[1])<=q[2]*q[2])col=q[3]}}
+  if(col){g.fillStyle=col;g.fillRect(xx,yy,1,1)}}
+ return cv}
+// ---------- astronaut: rendered pixel by pixel from shapes, so limbs move and the body can rotate ----------
+var AW=48,AH=56,ac=document.createElement('canvas');ac.width=AW;ac.height=AH;var ag=ac.getContext('2d'),aimg=ag.createImageData(AW,AH);
+function rgb(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+var PL={suit:['#ffffff','#e0e6f6','#9faacd'],org:['#ffbd8a','#ff7d45','#c4522b'],pack:['#c1cae3','#8f9bc2','#5c6892'],boot:['#6f78ae','#3d4482','#272c58'],gray:['#c9d0e6','#9aa4c8','#6a7499']};
+for(var k in PL)PL[k]=PL[k].map(rgb);
+function sh(pal,nx,ny){var l=-(nx*.55+ny*.75);return l>.35?pal[0]:l>-.25?pal[1]:pal[2]}
+function circ(px,py,cx,cy,r,pal){var dx=px-cx,dy=py-cy,d=Math.sqrt(dx*dx+dy*dy);return d<=r?sh(pal,dx/(d||1),dy/(d||1)):null}
+function cap(px,py,ax,ay,bx,by,r,pal){var vx=bx-ax,vy=by-ay,tt=Math.max(0,Math.min(1,((px-ax)*vx+(py-ay)*vy)/(vx*vx+vy*vy))),qx=ax+vx*tt,qy=ay+vy*tt,dx=px-qx,dy=py-qy,d=Math.sqrt(dx*dx+dy*dy);return d<=r?sh(pal,dx/(d||1),dy/(d||1)):null}
+function rrect(px,py,cx,cy,hw,hh,r,pal){var dx=Math.abs(px-cx)-(hw-r),dy=Math.abs(py-cy)-(hh-r),d=Math.sqrt(Math.max(dx,0)*Math.max(dx,0)+Math.max(dy,0)*Math.max(dy,0))+Math.min(Math.max(dx,dy),0)-r;return d<=0?sh(pal,(px-cx)/hw,(py-cy)/hh):null}
+function astroFrame(t){
+ var th=Math.sin(t*.35)*.32,cs=Math.cos(th),sn=Math.sin(th),cx=AW/2,cy=27;
+ var aR=-.95+.32*Math.sin(t*2.1),aL=2.25+.15*Math.sin(t*1.1),hR=[6.5+8.5*Math.cos(aR),-3.5+8.5*Math.sin(aR)],hL=[-6.5+8.5*Math.cos(aL),-3.5+8.5*Math.sin(aL)];
+ var fL=[-4+Math.sin(t*.9)*1.7,17.5],fR=[4+Math.sin(t*.9+2)*1.7,18],bl=Math.sin(t*3)>0,d=aimg.data,fill=new Uint8Array(AW*AH);
+ for(var j=0;j<AH;j++)for(var i=0;i<AW;i++){
+  var dx=i+.5-cx,dy=j+.5-cy,lx=cs*dx+sn*dy,ly=-sn*dx+cs*dy,col=null;
+  // visor
+  var ex=(lx-1)/6.4,ey=(ly+12)/5.4,ev=ex*ex+ey*ey;
+  if(ev<=1){var g=(ey+1)/2;col=g<.28?[70,100,230]:g<.65?[36,52,140]:[20,29,86];
+   if((lx+3)*(lx+3)+(ly+14.4)*(ly+14.4)<=2.6)col=[200,240,255];else if((lx+.4)*(lx+.4)+(ly+15)*(ly+15)<=1.2)col=[200,240,255];
+   else if((lx-3.2)*(lx-3.2)+(ly+9.8)*(ly+9.8)<=2.2)col=[255,150,100]}
+  if(!col)col=circ(lx,ly,0,-12,9,PL.suit);
+  if(!col&&(Math.abs(lx+2.2)<=1.1&&Math.abs(ly-2)<=1.1))col=bl?[255,90,90]:[120,40,40];
+  if(!col&&(Math.abs(lx-2.2)<=1.1&&Math.abs(ly-2)<=1.1))col=bl?[120,230,255]:[40,90,110];
+  if(!col)col=circ(lx,ly,hR[0],hR[1],3,PL.org)||circ(lx,ly,hL[0],hL[1],3,PL.org)||cap(lx,ly,6.5,-3.5,hR[0],hR[1],2.8,PL.suit)||cap(lx,ly,-6.5,-3.5,hL[0],hL[1],2.8,PL.suit);
+  if(!col&&Math.abs(ly-8.4)<=1.1&&Math.abs(lx)<=7)col=PL.org[1];
+  if(!col)col=rrect(lx,ly,0,3,7.3,8.8,4,PL.suit);
+  if(!col)col=circ(lx,ly,fL[0],fL[1],3.7,PL.boot)||circ(lx,ly,fR[0],fR[1],3.7,PL.boot)||cap(lx,ly,-3.5,9,fL[0],fL[1],3.2,PL.suit)||cap(lx,ly,3.5,9,fR[0],fR[1],3.2,PL.suit);
+  if(!col)col=cap(lx,ly,7,-6,11,-13,.7,PL.gray)||circ(lx,ly,11,-13.5,1.3,[[255,90,90],[255,90,90],[200,50,50]])||rrect(lx,ly,0,1,10.2,8.6,3,PL.pack);
+  if(col){var o=(j*AW+i)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255;fill[j*AW+i]=1}else{d[(j*AW+i)*4+3]=0}}
+ for(j=1;j<AH-1;j++)for(i=1;i<AW-1;i++){var q=j*AW+i;if(!fill[q]&&(fill[q-1]||fill[q+1]||fill[q-AW]||fill[q+AW])){var o2=q*4;d[o2]=14;d[o2+1]=18;d[o2+2]=46;d[o2+3]=255}}
+ ag.putImageData(aimg,0,0);return th}
+function build(){var q=[
+ [planet(14,['#7288ae','#4d6088','#323f66']),.14,.96,2,9,1],
+ [planet(11,['#f6cf78','#e0a548','#a8702c','#fadf9a'],{bands:1}),.58,.8,3,0,.6],
+ [planet(12,['#e6ecef','#b9c4cc','#85929e'],{spots:9,sc:['#e05a5a','#f0a060','#ffffff'],seed:11}),.74,.3,2,1,.9],
+ [planet(11,['#f08a7a','#d86a60','#9c4448'],{ring:1,rc:['#f2d58f','#b98f4e']}),.88,.62,3,2,1],
+ [planet(5,['#9cc2f6','#6c92d8','#4465a8']),.9,.13,2,3,.4],
+ [planet(6,['#f59a78','#e0745a','#a84a3e']),.62,.12,2,4,.5],
+ [planet(7,['#c9aef6','#a184d8','#6f58a4']),.5,.55,2,5,.7],
+ [planet(8,['#bfe3a8','#8cc48c','#5a8f70','#e8c874'],{bands:1}),.3,.9,2,6,.8],
+ [planet(8,['#f8dc88','#e8b858','#b48838']),.95,.42,2,7,.6],
+ [planet(5,['#f6b0cf','#d884a8','#a45a7c']),.4,.1,2,8,.7]];P=q}
+function rs(){W=innerWidth;H=innerHeight;S=W<700?2:3;w=Math.ceil(W/S);h=Math.ceil(H/S);c.width=w;c.height=h;x.imageSmoothingEnabled=false;
+ var rd=R(42),C=['#ffffff','#fff2b0','#bfe3ff','#ffc2d8','#c9b8ff'];stars=[];sparks=[];
+ for(var i=0;i<Math.floor(w*h/200);i++)stars.push({x:rd()*w|0,y:rd()*h|0,d:.2+rd()*.8,c:C[i%5],p:rd()*6});
+ for(i=0;i<12;i++)sparks.push({x:rd()*w|0,y:rd()*h*.9|0,p:rd()*6,c:i%3?'#ffd166':'#ffffff'});
+ build();if(rm)draw()}
+rs();addEventListener('resize',rs);
+addEventListener('pointermove',function(e){tx=(e.clientX/W-.5);ty=(e.clientY/H-.5)},{passive:true});
+function draw(){
+ var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#03030b');g.addColorStop(.6,'#080820');g.addColorStop(1,'#140c30');x.fillStyle=g;x.fillRect(0,0,w,h);
+ var sc=scrollY/S;
+ stars.forEach(function(s){var a=Math.sin(t*(1+s.d*2)+s.p);x.globalAlpha=a>.3?1:a>-.4?.55:.25;x.fillStyle=s.c;x.fillRect(s.x,((s.y+t*2*s.d+sc*.08*s.d)%h+h)%h|0,1,1)});x.globalAlpha=1;
+ sparks.forEach(function(s){var k=Math.sin(t*1.4+s.p),L=k>.5?3:k>0?2:1,sy=((s.y+t*1.5+sc*.05)%h)|0;x.fillStyle=s.c;x.globalAlpha=.75;x.fillRect(s.x-L,sy,2*L+1,1);x.fillRect(s.x,sy-L,1,2*L+1);x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(s.x,sy,1,1)});
+ P.forEach(function(p){var cv=p[0],px=Math.round(p[1]*w+Math.sin(t*.22+p[4])*p[3]-tx*10*p[5]-cv.width/2),py=Math.round(p[2]*h+Math.cos(t*.27+p[4])*p[3]*.8-ty*8*p[5]-sc*.04*p[5]-cv.height/2);x.drawImage(cv,px,py)});
+ // shooting stars
+ shoots.forEach(function(q){var n=Math.hypot(q.vx,q.vy),ux=q.vx/n,uy=q.vy/n;for(var i=0;i<22;i++){x.globalAlpha=1-i/22;x.fillStyle=i<3?'#ffffff':i<10?'#bfefff':'#7fb8ff';x.fillRect(Math.round(q.x-ux*i),Math.round(q.y-uy*i),i<4?2:1,i<4?2:1)}
+  x.globalAlpha=1;x.fillStyle='#fff';x.fillRect(Math.round(q.x)-2,Math.round(q.y),5,1);x.fillRect(Math.round(q.x),Math.round(q.y)-2,1,5)});
+ // astronaut
+ var ax=rm?Math.round(w*.62):Math.round((t*7)%(w+AW*2)-AW),ay=Math.round(h*.7+Math.sin(t*.4)*14+Math.sin(t*.17)*6-sc*.03);
+ astroFrame(t);
+ puffs.forEach(function(p){x.globalAlpha=Math.max(0,p.l);x.fillStyle='#a9bcff';x.fillRect(Math.round(p.x),Math.round(p.y),p.l>.5?2:1,p.l>.5?2:1)});x.globalAlpha=1;
+ x.drawImage(ac,ax,ay);ax0=ax;ay0=ay}
+var ax0=0,ay0=0;
+function frame(now){var dt=Math.min((now-prev)/1000,.05);prev=now;t+=dt;
+ nextS-=dt;if(nextS<=0){nextS=2.5+Math.random()*4;var v=110+Math.random()*60;shoots.push({x:w*(.35+Math.random()*.65),y:Math.random()*h*.35,vx:-v*.82,vy:v*.57})}
+ shoots=shoots.filter(function(q){q.x+=q.vx*dt;q.y+=q.vy*dt;return q.x>-30&&q.y<h+30});
+ pT-=dt;if(pT<=0){pT=.16;puffs.push({x:ax0+AW/2-14+Math.random()*3,y:ay0+30+Math.random()*6,l:1})}
+ puffs=puffs.filter(function(p){p.x-=14*dt;p.y+=(Math.random()-.4)*6*dt;p.l-=dt*.9;return p.l>0});
+ draw();var p=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));prog.style.width=p*100+'%';
+ requestAnimationFrame(frame)}
+if(!rm)requestAnimationFrame(frame);
+var h1=document.querySelector('h1'),txt=h1.textContent;h1.setAttribute('aria-label',txt);h1.textContent='';
+txt.split('').forEach(function(ch,i){var s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.style.animationDelay=(.15+i*.07)+'s';s.innerHTML=ch===' '?'&nbsp;':ch;h1.appendChild(s)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+var hm=document.getElementById('home'),rp=document.getElementById('rpage');
+function route(){var hs=location.hash.slice(1),r=hs==='resume';hm.hidden=r;rp.hidden=!r;
+ if(r)scrollTo(0,0);else if(hs){var el=document.getElementById(hs);if(el)el.scrollIntoView()}else scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
