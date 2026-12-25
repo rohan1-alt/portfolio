@@ -8,7 +8,7 @@ function wake() {
   if (!ctx) {
     ctx = new AudioContext()
     const limit = new DynamicsCompressorNode(ctx, { threshold: -16, ratio: 8 })
-    out = new GainNode(ctx, { gain: .7 })
+    out = new GainNode(ctx, { gain: .48 })
     out.connect(limit).connect(ctx.destination)
     hiss = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate)
     const data = hiss.getChannelData(0)
