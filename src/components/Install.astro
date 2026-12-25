@@ -1,9 +1,11 @@
 <p class="cmd"><code>pipx install git+https://github.com/rohan1-alt/git-rewind.git</code><button type="button" id="copy">Copy</button></p>
 
 <script>
+  import { play } from '../scripts/sound.js'
   document.querySelector('#copy').addEventListener('click', async ({ target }) => {
     await navigator.clipboard.writeText(document.querySelector('.cmd code').textContent)
     target.textContent = 'Copied'
+    play('tap')
     setTimeout(() => { target.textContent = 'Copy' }, 1800)
   })
 </script>

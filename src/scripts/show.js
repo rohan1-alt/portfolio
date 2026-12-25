@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { field } from './field.js'
 import { level } from './bayer.js'
+import { play as sound } from './sound.js'
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 const HOLD = .72
@@ -122,6 +123,7 @@ if (show && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return { li, img, tl, play: pieces[piece.classList[1]](piece) }
     })
     const n = scenes.length
+    let shown = 0
 
     function render() {
       const { p, enter } = state, i = Math.min(n - 1, Math.floor(p)), f = p - i, end = i === n - 1
@@ -144,6 +146,8 @@ if (show && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       pin.style.maskImage = end && t ? `linear-gradient(#000 ${100 - t * 45}%, transparent)` : ''
       const now = !end && t > .5 ? i + 1 : i
       tabs.forEach((tab, k) => tab.toggleAttribute('aria-current', k === now))
+      if (now !== shown) sound('tap')
+      shown = now
     }
 
     gsap.to(state, { enter: 1, ease: 'none', onUpdate: render, scrollTrigger: { trigger: show, start: 'top 75%', end: 'top top', scrub: .4 } })

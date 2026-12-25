@@ -15,6 +15,7 @@
 </div>
 
 <script>
+  import { play } from '../scripts/sound.js'
   const $ = s => document.querySelector(s)
   const past = $('#history')
   const rewind = () => {
@@ -23,7 +24,7 @@
     $('#undone').textContent = n ? `Restore point saved. ${n} ${n > 1 ? 'versions' : 'version'} undone.` : 'You’re on the latest version.'
     $('#redo').disabled = !n
   }
-  past.addEventListener('change', rewind)
-  $('#redo').addEventListener('click', () => { past.v.value = '0'; rewind(); past.v[0].focus() })
+  past.addEventListener('change', () => { rewind(); play('close') })
+  $('#redo').addEventListener('click', () => { past.v.value = '0'; rewind(); play('open'); past.v[0].focus() })
   rewind()
 </script>
